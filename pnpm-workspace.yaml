@@ -27,3 +27,9 @@ pmOnFail: ignore
 minimumReleaseAge: 1440
 allowBuilds:
   esbuild: false
+# css-what and css-select are security floors, both for svgo. It pins css-what ^7 (three advisories
+# fixed in 8.1.0) and css-select ^6; css-select 7 is the first to allow domutils 4, where six
+# advisories are fixed in 4.1.0. Remove each once svgo allows the fixed version by itself.
+overrides:
+  css-what: ^8.1.0
+  css-select: ^7.0.0
